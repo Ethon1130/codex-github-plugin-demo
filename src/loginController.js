@@ -26,8 +26,8 @@ export class LoginController {
       return { ok: true };
     }
 
-    // NOTE: failed logins currently leave the form in the submitting
-    // state and drop the API error message (tracked in issue #1).
+    this.state.submitting = false;
+    this.state.error = result.message ?? "登录失败，请稍后重试";
     return { ok: false };
   }
 }
