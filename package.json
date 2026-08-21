@@ -1,0 +1,11 @@
+{
+  "name": "codex-github-plugin-demo",
+  "version": "0.1.0",
+  "description": "Demo repository for the Codex GitHub plugin workflow tutorial (Issue -> tests -> Draft PR -> CI).",
+  "type": "module",
+  "scripts": {
+    "lint": "node --check src/loginController.js && node --check test/loginController.test.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

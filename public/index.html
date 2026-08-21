@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Login demo</title>
+</head>
+<body>
+  <form id="login-form">
+    <input id="username" name="username" autocomplete="username" />
+    <input id="password" name="password" type="password" autocomplete="current-password" />
+    <button id="submit" type="submit">登录</button>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <script type="module">
+    import { LoginController } from "../src/loginController.js";
+
+    // Demo-only authenticator: any password other than "demo1234" fails
+    // with the same shape the real auth API returns.
+    const authenticate = async (username, password) =>
+      password === "demo1234"
+        ? { ok: true, token: "demo-token" }
+        : { ok: false, status: 401, message: "账号或密码不正确" };
+
+    const controller = new LoginController({ authenticate });
+    const form = document.getElementById("login-form");
+    const button = document.getElementById("submit");
+    const errorBox = document.getElementById("error");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      const result = await controller.submit(
+        form.username.value,
+        form.password.value,
+      );
+      button.disabled = controller.state.submitting;
+      errorBox.hidden = !controller.state.error;
+      errorBox.textContent = controller.state.error ?? "";
+      if (result.ok) form.reset();
+    });
+  </script>
+</body>
+</html>
